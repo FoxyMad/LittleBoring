@@ -1,8 +1,7 @@
 import telebot
-from secret_token import secret_token
-from telebot import types
+from LittleBoring.secret_token import secret_token
 import random
-from compliments import  compliments
+from LittleBoring.compliments import  compliments
 
 token = secret_token.get('Bot_API_token')
 bot = telebot.TeleBot(token)
