@@ -1,33 +1,39 @@
 import asyncio
-
-from aiogram import Bot, Dispatcher,types
+import random
+from aiogram.types import Message
+from answers import answers
+from aiogram import Bot, Dispatcher,types, Router, F, MagicFilter
 from aiogram.filters import Command
 from main import get_holidays
 from main import get_holiday
 from secret_token import secret_token
 
-bot = Bot(token=secret_token)
-dp = Dispatcher()
-
-@dp.message(Command("start"))
-async def start(message: types.Message):
-    await message.answer("Hello!")
-
-
 async def main():
+    bot = Bot(token=secret_token)
+    dp = Dispatcher()
+    dp.include_router(start_router)
     await dp.start_polling(bot)
 
-@dp.message(Command("holiday"))
-async def go(message: types.Message):
+start_router = Router()
+
+@start_router.message(F.text.lower() == 'праздник')
+@start_router.message(Command("holiday"))
+async def one_holiday(message: types.Message):
   holiday = get_holiday()
+  await message.answer(f"{random.choice(answers)}{holiday}")
 
-  await message.answer(f"{holiday}")
-
-@dp.message(Command("holidays"))
-async def go(message: types.Message):
+@start_router.message(F.text.lower() == 'праздники')
+@start_router.message(Command("holidays"))
+async def list_of_holidays(message: types.Message):
   holidays = get_holidays()
+  n = '\n'* 2
+  await message.answer(f'{n.join(holidays)}')
 
-  await message.answer(f"{'\n'.join(holidays)}")
+
+@start_router.message(Command("whatever"))
+async def random_holiday(message:Message):
+  holidays = get_holidays()
+  await message.answer(f'{random.choice(answers)}{random.choice(holidays)}')
 
 
 if __name__ == "__main__":

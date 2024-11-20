@@ -9,14 +9,14 @@ def get_holidays():
     url = "https://kakoysegodnyaprazdnik.ru/"
 
     re = requests.get(url=url, headers=headers)
-    soup = BeautifulSoup(re.content, "lxml")
+    soup = BeautifulSoup(re.content, "lpxml")
 
     articles_card = soup.find_all("div", class_="main")
 
     cards_dict = []
+
     for card in articles_card:
         card_name = card.find("span",itemprop="text").text.strip()
-
         cards_dict.append(card_name)
     return cards_dict
 
