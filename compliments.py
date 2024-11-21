@@ -2,7 +2,7 @@ import asyncio
 import random
 from aiogram.types import Message
 from answers import answers
-from aiogram import Bot, Dispatcher,types, Router, F, MagicFilter
+from aiogram import Bot, Dispatcher,types, Router, F
 from aiogram.filters import Command
 from main import get_holidays
 from main import get_holiday
@@ -29,7 +29,7 @@ async def list_of_holidays(message: types.Message):
   n = '\n'* 2
   await message.answer(f'{n.join(holidays)}')
 
-
+@start_router.message(F.text.lower() == 'пофиг')
 @start_router.message(Command("whatever"))
 async def random_holiday(message:Message):
   holidays = get_holidays()
