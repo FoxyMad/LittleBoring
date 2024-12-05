@@ -3,7 +3,7 @@ import random
 from aiogram.types import Message
 from answers import answers
 from aiogram import Bot, Dispatcher,types, Router, F
-from aiogram.filters import Command
+from aiogram.filters import Command, CommandStart
 from main import get_holidays
 from main import get_holiday
 from secret_token import secret_token
@@ -15,6 +15,13 @@ async def main():
     await dp.start_polling(bot)
 
 start_router = Router()
+
+@start_router.message (CommandStart())
+async def start(message: Message):
+    await  message.answer('Выбери команду для продолжения:\n'
+                          '1. Праздник - скажу какой сегодня празник.\n'
+                          '2. Праздники - выведу список праздников на сегодня.\n'
+                          '3. Пофиг - выведу случайный праздник из списка на сегодня.')
 
 @start_router.message(F.text.lower() == 'праздник')
 @start_router.message(Command("holiday"))
